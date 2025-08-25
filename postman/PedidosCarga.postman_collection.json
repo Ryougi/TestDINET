@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Pedidos - Carga CSV",
+    "_postman_id": "e0e5a1e1-9a69-4f1e-a3c6-1234567890ab",
+    "description": "Colección de pruebas para POST /pedidos/cargar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cargar pedidos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <jwt>",
+            "type": "text"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "demo-123",
+            "type": "text"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "demo-corr-1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/pedidos/cargar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "pedidos",
+            "cargar"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [
+                "../samples/pedidos_ok.csv"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

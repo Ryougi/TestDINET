@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pedidosdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: true
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+
+app:
+  carga-pedidos:
+    batch-size: 500
+  timezone-validacion: America/Lima
